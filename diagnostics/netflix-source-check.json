@@ -1,11 +1,42 @@
 {
-  "checkedAt": "2026-11-28T11:45:39.440607+00:00",
+  "checkedAt": "2026-11-28T11:55:16.334504+00:00",
   "sourceUrl": "https://isitonnetflix.com/leaving-netflix/",
   "purpose": "Diagnostics only; no live source activation",
   "sourceFetched": true,
   "robotsStatus": "allows this user agent",
   "reuseReview": "Not established; robots access is not a reuse permission.",
   "details": {
+    "australiaLrowCount": 7,
+    "australiaRowHtmlSamples": [
+      "<a class=\"lrow\" data-astro-cid-5olo5rxm=\"\" href=\"/?q=Love%20and%20Fortune\"><span class=\"ltitle\" data-astro-cid-5olo5rxm=\"\"><span class=\"lt\" data-astro-cid-5olo5rxm=\"\">Love and Fortune</span><span class=\"lm\" data-astro-cid-5olo5rxm=\"\">Series</span></span><span class=\"lcountry\" data-astro-cid-5olo5rxm=\"\"><span class=\"lf\" data-astro-cid-5olo5rxm=\"\">\ud83c\udde6\ud83c\uddfa</span>Australia</span><span class=\"ldate num a\" data-astro-cid-5olo5rxm=\"\">2026-11-29</span><span class=\"lstatus\" data-astro-cid-5olo5rxm=\"\">2 days left</span></a>",
+      "<a class=\"lrow\" data-astro-cid-5olo5rxm=\"\" href=\"/is-this-is-where-i-leave-you-on-netflix/\"><span class=\"ltitle\" data-astro-cid-5olo5rxm=\"\"><span class=\"lt\" data-astro-cid-5olo5rxm=\"\">This Is Where I Leave You</span><span class=\"lm\" data-astro-cid-5olo5rxm=\"\">Movie</span></span><span class=\"lcountry\" data-astro-cid-5olo5rxm=\"\"><span class=\"lf\" data-astro-cid-5olo5rxm=\"\">\ud83c\udde6\ud83c\uddfa</span>Australia</span><span class=\"ldate num a\" data-astro-cid-5olo5rxm=\"\">2026-11-29</span><span class=\"lstatus\" data-astro-cid-5olo5rxm=\"\">2 days left</span></a>",
+      "<a class=\"lrow\" data-astro-cid-5olo5rxm=\"\" href=\"/is-neighbors-on-netflix/\"><span class=\"ltitle\" data-astro-cid-5olo5rxm=\"\"><span class=\"lt\" data-astro-cid-5olo5rxm=\"\">Neighbors</span><span class=\"lm\" data-astro-cid-5olo5rxm=\"\">Movie</span></span><span class=\"lcountry\" data-astro-cid-5olo5rxm=\"\"><span class=\"lf\" data-astro-cid-5olo5rxm=\"\">\ud83c\udde6\ud83c\uddfa</span>Australia</span><span class=\"ldate num a\" data-astro-cid-5olo5rxm=\"\">2026-11-29</span><span class=\"lstatus\" data-astro-cid-5olo5rxm=\"\">2 days left</span></a>"
+    ],
+    "headings": [
+      "Leaving Netflix"
+    ],
+    "updatedText": "updated daily Last chance Leaving Netflix Confirmed last-day dates from licensed availa",
+    "ldJsonSummary": [
+      {
+        "type": null,
+        "keys": [
+          "@context",
+          "@graph"
+        ]
+      },
+      {
+        "type": "Organization",
+        "keys": [
+          "@context",
+          "@id",
+          "@type",
+          "contactPoint",
+          "logo",
+          "name",
+          "url"
+        ]
+      }
+    ],
     "tableCount": 0,
     "rowCount": 0,
     "listItemCount": 0,
