@@ -1,17 +1,21 @@
 {
   "sources": [
     {
-      "id": "prime-au-candidate",
-      "name": "Prime Australia tracker (unverified candidate)",
+      "id": "prime-au-leaving-soon",
+      "name": "Leaving Soon AU tracker (Prime Video)",
       "url": "https://leaving-soon.sree.io/",
       "country": "AU",
       "service": "Prime Video",
-      "enabled": false,
-      "reviewed_reuse": false,
-      "verified_parser": false,
-      "root_selector": "main",
+      "scope": "Australia, per source page",
+      "enabled": true,
+      "reviewed_reuse": true,
+      "verified_parser": true,
+      "reuse_note": "Owner approved private, low-frequency use on 2026-11-28. robots.txt permits access; no explicit reuse terms were found.",
+      "root_selector": "body",
       "heading_pattern": "Leaves Prime Video in (?:\\d+ days?|some days?)",
-      "title_selector": "[data-title]"
+      "unknown_heading_pattern": "Leaving Some Days?\\b",
+      "item_id_pattern": "(movie|tv)_\\d+",
+      "title_selector": "a"
     }
   ]
 }
