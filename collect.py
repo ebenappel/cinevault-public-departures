@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
-ALLOWED={'leaving-soon.sree.io','ebenappel.github.io'}
+ALLOWED={'leaving-soon.sree.io','ebenappel.github.io','isitonnetflix.com'}
 SERVICE_HOSTS={'www.primevideo.com','primevideo.com'}
 UA='CineVaultPublicDepartures/1.0'
 def now():return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -63,7 +63,36 @@ def parse_ids(root,s,observed):
   if link:row['serviceUrl']=link
   items.append(row)
  return items
+def parse_rows(text,s,observed):
+ """Multi-country list with one row per title and country; keeps only the configured country and uses the exact last-day date shown."""
+ soup=BeautifulSoup(text,'html.parser');rows=soup.select(s['row_selector'])
+ if len(rows)<s.get('min_rows',10):raise ValueError('Reviewed row selector found too few rows')
+ today=dt.datetime.now(ZoneInfo('Australia/Sydney')).date();kinds={'movie':'movie','series':'tv'}
+ items=[];seen=set()
+ for row in rows:
+  country=row.select_one(s['country_selector']);title=row.select_one(s['title_selector']);when=row.select_one(s['date_selector'])
+  if country is None or title is None or when is None:raise ValueError('Reviewed row layout changed')
+  place=re.sub(r'[^A-Za-z ]','',country.get_text(' ',strip=True)).strip()
+  if place!=s['country_name']:continue
+  name=' '.join(title.get_text(' ',strip=True).split())
+  if not name or len(name)>400:raise ValueError('Invalid title')
+  d=' '.join(when.get_text(' ',strip=True).split())
+  if not re.fullmatch(r'\d{4}-\d\d-\d\d',d):raise ValueError('Invalid date')
+  day=dt.date.fromisoformat(d)
+  if abs((day-today).days)>400:raise ValueError('Implausible date')
+  kind_node=row.select_one(s['type_selector']) if s.get('type_selector') else None
+  kind=kinds.get(kind_node.get_text(' ',strip=True).lower(),'unknown') if kind_node is not None else 'unknown'
+  status_node=row.select_one(s['status_selector']) if s.get('status_selector') else None
+  status=' '.join(status_node.get_text(' ',strip=True).split())[:60] if status_node is not None else ''
+  key=(name,kind,d)
+  if key in seen:continue
+  seen.add(key)
+  reported='Last day '+d+' per source'+('; '+status if status else '')
+  items.append(dict(title=name,year=None,type=kind,service=s['service'],scope=s.get('scope','Scope not specified'),dateKind='exact',date=d,reportedText=reported[:300],sourceId=s['id'],sourceUrl=s['url'],observedAt=observed))
+ if len(items)>5000:raise ValueError('Too many records')
+ return items
 def parse(text,s,observed):
+ if s.get('row_selector'):return parse_rows(text,s,observed)
  soup=BeautifulSoup(text,'html.parser');root=soup.select_one(s['root_selector'])
  if root is None:raise ValueError('Reviewed root selector failed')
  if s.get('item_id_pattern'):items=parse_ids(root,s,observed)
@@ -88,6 +117,12 @@ def collect(config,previous,fetch=read,check=robots):
   state=dict(id=s['id'],name=s['name'],url=s['url'],status='unverified',checkedAt=None,note='Disabled pending access/reuse and live parser verification.')
   if not all(s.get(k) is True for k in ['enabled','reviewed_reuse','verified_parser']):
    statuses.append(state);items.extend(old);continue
+  if s.get('min_interval_hours'):
+   prior=next((p for p in previous.get('sources',[]) if p.get('id')==s['id']),{})
+   try:last=dt.datetime.fromisoformat(prior['checkedAt']) if prior.get('status')=='ok' and prior.get('checkedAt') else None
+   except (KeyError,ValueError):last=None
+   if last is not None and dt.datetime.now(dt.timezone.utc)-last<dt.timedelta(hours=s['min_interval_hours']):
+    statuses.append(prior);items.extend(old);continue
   try:
    if s.get('country')!='AU':raise ValueError('AU region not verified')
    check(s['url']);stamp=now();html=fetch(s['url']);seen_at=page_stamp(html);age=''
@@ -97,7 +132,7 @@ def collect(config,previous,fetch=read,check=robots):
    else:age=' Source page update time was not shown.'
    rows=parse(html,s,stamp)
    if len(old)>=10 and len(rows)<.4*len(old):raise ValueError('Unexpected mass drop; review needed')
-   items.extend(rows);state.update(status='ok',checkedAt=stamp,note=str(len(rows))+' public reports; incomplete coverage.'+age)
+   items.extend(rows);state.update(status='ok',checkedAt=stamp,note=str(len(rows))+' public reports; incomplete coverage.'+age+(' Credit: '+s['credit']+'.' if s.get('credit') else ''))
   except Exception as e:
    items.extend(old);prior=next((p for p in previous.get('sources',[]) if p.get('id')==s['id']),{})
    state.update(status='error',checkedAt=prior.get('checkedAt'),note=str(e)[:240]+'; previous reports retained.')

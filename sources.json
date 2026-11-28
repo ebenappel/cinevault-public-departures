@@ -27,7 +27,17 @@
       "enabled": false,
       "reviewed_reuse": false,
       "verified_parser": false,
-      "reuse_note": "Owner chose to pursue this source on 2026-11-28 and accepted private, low-frequency use. The site's terms (updated 2026-08-15) ask that its data not be scraped or republished at scale without permission, but welcome reasonable attributed citation; this feed would carry only a handful of Australian rows and must credit the source (JustWatch via TMDB). Owner accepted that residual risk. robots.txt allows access. Parser not yet written; coverage may be partial."
+      "reuse_note": "Owner chose to pursue this source on 2026-11-28 and accepted private, low-frequency use. The site's terms (updated 2026-08-15) ask that its data not be scraped or republished at scale without permission, but welcome reasonable attributed citation; this feed would carry only a handful of Australian rows and must credit the source (JustWatch via TMDB). Owner accepted that residual risk. robots.txt allows access. Parser written against the diagnostics markup sample and tested on synthetic fixtures only; not yet verified against a live run. Still disabled.",
+      "row_selector": "a.lrow",
+      "country_selector": ".lcountry",
+      "country_name": "Australia",
+      "title_selector": ".lt",
+      "date_selector": ".ldate",
+      "type_selector": ".lm",
+      "status_selector": ".lstatus",
+      "min_rows": 10,
+      "min_interval_hours": 20,
+      "credit": "Availability data via Is It On Netflix (JustWatch via TMDB)"
     }
   ]
 }
