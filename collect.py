@@ -1,10 +1,11 @@
 """CineVault public-feed collector. Disabled sources never trigger network requests."""
-import datetime as dt,json,re,urllib.request,urllib.error
+import datetime as dt,json,os,re,urllib.request,urllib.error
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
+import motn
 ALLOWED={'leaving-soon.sree.io','ebenappel.github.io','isitonnetflix.com'}
 SERVICE_HOSTS={'www.primevideo.com','primevideo.com'}
 UA='CineVaultPublicDepartures/1.0'
@@ -110,7 +111,7 @@ def parse(text,s,observed):
  if not items:raise ValueError('No verified records; refusing an empty replacement')
  if len(items)>5000:raise ValueError('Too many records')
  return items
-def collect(config,previous,fetch=read,check=robots):
+def collect(config,previous,fetch=read,check=robots,api=motn.api_get,key=''):
  items=[];statuses=[]
  for s in config['sources']:
   old=[r for r in previous.get('items',[]) if r.get('sourceId')==s['id']]
@@ -125,12 +126,16 @@ def collect(config,previous,fetch=read,check=robots):
     statuses.append(prior);items.extend(old);continue
   try:
    if s.get('country')!='AU':raise ValueError('AU region not verified')
-   check(s['url']);stamp=now();html=fetch(s['url']);seen_at=page_stamp(html);age=''
-   if seen_at is not None:
-    if dt.datetime.now(dt.timezone.utc)-seen_at>dt.timedelta(hours=48):raise ValueError('Source page was last updated more than 48 hours ago')
-    age=' Source page updated '+seen_at.astimezone(ZoneInfo('Australia/Sydney')).strftime('%Y-%m-%d %H:%M')+' Sydney time.'
-   else:age=' Source page update time was not shown.'
-   rows=parse(html,s,stamp)
+   if s.get('api')=='motn-changes':
+    stamp=now();rows,info=motn.rows_for(s,stamp,key,get=api,pause=s.get('pause',1.1))
+    age=(' API quota used '+str(info.get('x-quota-used','?'))+' of '+str(info.get('x-quota-granted','?'))+'.') if info else ''
+   else:
+    check(s['url']);stamp=now();html=fetch(s['url']);seen_at=page_stamp(html);age=''
+    if seen_at is not None:
+     if dt.datetime.now(dt.timezone.utc)-seen_at>dt.timedelta(hours=48):raise ValueError('Source page was last updated more than 48 hours ago')
+     age=' Source page updated '+seen_at.astimezone(ZoneInfo('Australia/Sydney')).strftime('%Y-%m-%d %H:%M')+' Sydney time.'
+    else:age=' Source page update time was not shown.'
+    rows=parse(html,s,stamp)
    if len(old)>=10 and len(rows)<.4*len(old):raise ValueError('Unexpected mass drop; review needed')
    items.extend(rows);state.update(status='ok',checkedAt=stamp,note=str(len(rows))+' public reports; incomplete coverage.'+age+(' Credit: '+s['credit']+'.' if s.get('credit') else ''))
   except Exception as e:
@@ -150,7 +155,7 @@ def main():
  except urllib.error.HTTPError as e:
   if e.code!=404:raise
   previous={}
- result=collect(json.loads(Path('sources.json').read_text()),previous)
+ result=collect(json.loads(Path('sources.json').read_text()),previous,key=os.environ.get('MOTN_API_KEY',''))
  p=Path('site');p.mkdir(exist_ok=True);(p/'departures.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));(p/'.nojekyll').write_text('')
  (p/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>CineVault public feed</title><h1>CineVault public departure reports</h1><p>Experimental. Check source status before relying on reports. No personal app data is hosted.</p><a href="departures.json">Departure feed and source status</a>')
  print(json.dumps({'records':len(result['items']),'sources':{s['id']:s['status'] for s in result['sources']}}))

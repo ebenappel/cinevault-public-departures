@@ -38,6 +38,54 @@
       "min_rows": 10,
       "min_interval_hours": 20,
       "credit": "Availability data via Is It On Netflix (JustWatch via TMDB)"
+    },
+    {
+      "id": "motn-hbo-au",
+      "name": "Movie of the Night: HBO Max (Australia)",
+      "url": "https://www.movieofthenight.com/about/api",
+      "country": "AU",
+      "service": "HBO Max",
+      "scope": "Australia, subscription catalog",
+      "enabled": false,
+      "reviewed_reuse": false,
+      "verified_parser": false,
+      "reuse_note": "Official Streaming Availability API by Movie of the Night, used with the owner's own free-plan key (GitHub secret MOTN_API_KEY). Attribution required wherever the data is shown: streaming availability information is provided by Streaming Availability API by Movie of the Night, linking to https://www.movieofthenight.com/about/api. Parser tested on synthetic fixtures and the documented response shape; coverage check on 2026-11-28 showed exact expiry dates for this service. Still disabled; enable only after the app shows the attribution.",
+      "api": "motn-changes",
+      "service_id": "hbo",
+      "catalogs": [
+        "hbo.subscription"
+      ],
+      "link_domains": [
+        "hbomax.com",
+        "max.com"
+      ],
+      "max_pages": 4,
+      "min_interval_hours": 20,
+      "credit": "Streaming availability information is provided by Streaming Availability API by Movie of the Night (https://www.movieofthenight.com/about/api)"
+    },
+    {
+      "id": "motn-paramount-au",
+      "name": "Movie of the Night: Paramount+ (Australia)",
+      "url": "https://www.movieofthenight.com/about/api",
+      "country": "AU",
+      "service": "Paramount+",
+      "scope": "Australia, subscription catalog",
+      "enabled": false,
+      "reviewed_reuse": false,
+      "verified_parser": false,
+      "reuse_note": "Official Streaming Availability API by Movie of the Night, used with the owner's own free-plan key (GitHub secret MOTN_API_KEY). Attribution required wherever the data is shown: streaming availability information is provided by Streaming Availability API by Movie of the Night, linking to https://www.movieofthenight.com/about/api. Parser tested on synthetic fixtures and the documented response shape; coverage check on 2026-11-28 showed exact expiry dates for this service. Still disabled; enable only after the app shows the attribution.",
+      "api": "motn-changes",
+      "service_id": "paramount",
+      "catalogs": [
+        "paramount.subscription"
+      ],
+      "link_domains": [
+        "paramountplus.com",
+        "paramount.com"
+      ],
+      "max_pages": 4,
+      "min_interval_hours": 20,
+      "credit": "Streaming availability information is provided by Streaming Availability API by Movie of the Night (https://www.movieofthenight.com/about/api)"
     }
   ]
 }
