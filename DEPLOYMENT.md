@@ -26,7 +26,9 @@ No source exists for Binge. The Movie of the Night API returned no expiring titl
 
 The publish workflow runs at 02:23 and 14:23 UTC, and on any push that changes the collector, tests, sources or workflow. Tests run first; if they fail, nothing is published. Sources with min_interval_hours are fetched at most about once a day.
 
-GitHub disables scheduled workflows in a public repository after 60 days without repository activity. If the feed stops updating, open the Actions tab and re-enable the workflow, or make a small commit. The app marks a feed older than 36 hours as stale.
+GitHub disables scheduled workflows in a public repository after 60 days without repository activity. To prevent this, the workflow keepalive.yml runs at 03:41 UTC on the 1st of each month. If the latest commit is 20 days old or more, it adds one empty commit to main; otherwise it does nothing. It uses no secrets and does not start the publish workflow. You can run it by hand from the Actions tab (tick "force" to make the commit even when the last commit is recent).
+
+GitHub's own wording is only "repository activity", and a commit is the most dependable way to count as that. If the feed ever stops updating (the app marks a feed older than 36 hours as stale), check the Actions tab: confirm the keep-alive has been running, and re-enable the publish workflow if it shows as disabled.
 
 ## Failure handling
 
