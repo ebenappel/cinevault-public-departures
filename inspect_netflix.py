@@ -43,7 +43,17 @@ def examine(text):
   label=a.get_text(' ',strip=True);url=urljoin(PAGE,a['href']);p=urlparse(url)
   if p.scheme!='https' or p.username or p.password:continue
   if re.search(r'terms|privacy|licen[cs]e|contact|about|api|data',label,re.I) or (p.hostname==HOST and re.search(r'australia|/au(/|$)|country',p.path,re.I)):links.append({'label':label[:80],'url':url[:300]})
- return {'tableCount':len(soup.select('table')),'rowCount':len(soup.select('tr')),'listItemCount':len(soup.select('li')),
+ lrows=[r for r in soup.select('a.lrow') if 'Australia' in r.get_text(' ',strip=True)]
+ samples=[str(r)[:700] for r in lrows[:3]]
+ heads=[h.get_text(' ',strip=True)[:120] for h in soup.select('h1,h2,h3')][:8]
+ stamp=re.search(r'(?:Updated|updated|checked|Last checked)[^.]{0,80}',page_text)
+ ld=[]
+ for s in soup.find_all('script',type='application/ld+json'):
+  try:
+   d=json.loads(s.string or '');ld.append({'type':d.get('@type') if isinstance(d,dict) else 'list','keys':sorted(d)[:15] if isinstance(d,dict) else len(d)})
+  except ValueError:ld.append({'type':'unparseable'})
+ return {'australiaLrowCount':len(lrows),'australiaRowHtmlSamples':samples,'headings':heads,'updatedText':stamp.group(0)[:120] if stamp else None,'ldJsonSummary':ld,
+  'tableCount':len(soup.select('table')),'rowCount':len(soup.select('tr')),'listItemCount':len(soup.select('li')),
   'australiaRowCount':len(rows),'australiaDateRange':[min(dates),max(dates)] if dates else None,
   'australiaRowStructure':[chain(r,4) for r in rows[:3]],'embeddedJsonScripts':scripts[:6],
   'mentionsJustWatchOrTmdb':bool(re.search(r'JustWatch|TMDB',page_text)),'mentionsUpdatedDaily':bool(re.search(r'updated daily',page_text,re.I)),

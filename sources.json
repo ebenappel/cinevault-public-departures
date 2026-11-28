@@ -27,7 +27,7 @@
       "enabled": false,
       "reviewed_reuse": false,
       "verified_parser": false,
-      "reuse_note": "Owner chose to pursue this source on 2026-11-28 for private, low-frequency use. Terms and robots.txt not yet reviewed; parser not yet written. Source credits JustWatch via TMDB. The page lists many countries and may cap the list, so Australian coverage may be partial."
+      "reuse_note": "Owner chose to pursue this source on 2026-11-28 and accepted private, low-frequency use. The site's terms (updated 2026-08-15) ask that its data not be scraped or republished at scale without permission, but welcome reasonable attributed citation; this feed would carry only a handful of Australian rows and must credit the source (JustWatch via TMDB). Owner accepted that residual risk. robots.txt allows access. Parser not yet written; coverage may be partial."
     }
   ]
 }
