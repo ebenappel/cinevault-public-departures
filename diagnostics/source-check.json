@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-11-28T08:27:13.293704+00:00",
+  "sourceUrl": "https://leaving-soon.sree.io/",
+  "purpose": "Diagnostics only; no live source activation",
+  "sourceFetched": true,
+  "robotsStatus": "allows this user agent",
+  "reuseReview": "Not established; robots access is not a reuse permission.",
+  "details": {
+    "mainCount": 0,
+    "listItemCount": 282,
+    "configuredTitleSelectorCount": 0,
+    "relativeHeadingCount": 13,
+    "relativeHeadingExamples": [
+      "Leaves Prime Video in 1 day",
+      "Leaves Prime Video in 3 days",
+      "Leaves Prime Video in 4 days",
+      "Leaves Prime Video in 5 days"
+    ],
+    "titleContexts": [
+      {
+        "knownTitle": "The Terminator",
+        "ancestors": [
+          {
+            "tag": "a",
+            "class": [],
+            "id": ""
+          },
+          {
+            "tag": "span",
+            "class": [
+              "is-flex",
+              "is-align-items-center"
+            ],
+            "id": ""
+          },
+          {
+            "tag": "li",
+            "class": [
+              "is-flex",
+              "is-justify-content-space-between",
+              "is-align-items-center"
+            ],
+            "id": "movie_43367"
+          },
+          {
+            "tag": "ul",
+            "class": [
+              "is-unstyled"
+            ],
+            "id": ""
+          },
+          {
+            "tag": "div",
+            "class": [
+              "block"
+            ],
+            "id": ""
+          }
+        ]
+      },
+      {
+        "knownTitle": "Death in Paradise",
+        "ancestors": [
+          {
+            "tag": "a",
+            "class": [],
+            "id": ""
+          },
+          {
+            "tag": "span",
+            "class": [
+              "is-flex",
+              "is-align-items-center"
+            ],
+            "id": ""
+          },
+          {
+            "tag": "li",
+            "class": [
+              "is-flex",
+              "is-justify-content-space-between",
+              "is-align-items-center"
+            ],
+            "id": "tv_43366"
+          },
+          {
+            "tag": "ul",
+            "class": [
+              "is-unstyled"
+            ],
+            "id": ""
+          },
+          {
+            "tag": "div",
+            "class": [
+              "block"
+            ],
+            "id": ""
+          }
+        ]
+      }
+    ],
+    "termsOrContactLinks": [
+      {
+        "label": "License To Kill",
+        "url": "https://www.primevideo.com/detail/0PM0VC8UDRC7HXVR4YZQL21W4C?jic=8%7CEgRzdm9k&ref_=atv_mv_hom_c_cLMnsf_brws_1_51"
+      }
+    ]
+  }
+}
