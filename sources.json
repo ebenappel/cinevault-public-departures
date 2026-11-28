@@ -16,6 +16,18 @@
       "unknown_heading_pattern": "Leaving Some Days?\\b",
       "item_id_pattern": "(movie|tv)_\\d+",
       "title_selector": "a"
+    },
+    {
+      "id": "netflix-au-isitonnetflix",
+      "name": "Is It On Netflix? Leaving Netflix (Australia rows)",
+      "url": "https://isitonnetflix.com/leaving-netflix/",
+      "country": "AU",
+      "service": "Netflix",
+      "scope": "Australia rows only, filtered from a multi-country page",
+      "enabled": false,
+      "reviewed_reuse": false,
+      "verified_parser": false,
+      "reuse_note": "Owner chose to pursue this source on 2026-11-28 for private, low-frequency use. Terms and robots.txt not yet reviewed; parser not yet written. Source credits JustWatch via TMDB. The page lists many countries and may cap the list, so Australian coverage may be partial."
     }
   ]
 }
