@@ -1,13 +1,44 @@
-# Public-feed deployment status
+# Deployment and operations
 
-This repository publishes only public departure reports and source status. Do not upload the local CineVault HTML file, profiles, backups, watch history, chat or keys.
+This repository publishes only public departure reports and source status for Australia. Never upload the local CineVault HTML file, profiles, backups, watch history, chat or keys.
 
-Initial installation is a publishing/connection test, NOT an activated departure service. The sole candidate source is disabled. Its live HTML selectors, access rules and factual reuse conditions have not been verified. Synthetic tests do not establish live compatibility. A published empty list with an unverified source is intentional and must not be described as proof that nothing is leaving.
+Feed URL: https://ebenappel.github.io/cinevault-public-departures/departures.json
 
-Before enabling a source, verify explicit Australian scope, access/reuse conditions and actual raw HTML structure, calibrate selectors against a captured current page, run tests and review results. Only then set enabled/reviewed_reuse/verified_parser to true in a separately approved commit. The collector does not bypass logins, paywalls or anti-bot blocks. It checks robots.txt; absent robots (404/410) is not itself a reuse permission. Relative headings remain quoted; exact dates and movie/TV/anime types are not guessed.
+## Live sources (see sources.json)
 
-The first approved commit triggers tests and a Pages publication. Check Actions > Publish CineVault public departures. Expected feed URL after a successful deployment: https://ebenappel.github.io/cinevault-public-departures/departures.json . It is not live merely because this URL is documented. Verify actual availability and CORS from the local file before embedding it into the app.
+| Source id | Service | Where the data comes from | Dates |
+|---|---|---|---|
+| prime-au-leaving-soon | Prime Video | leaving-soon.sree.io (HTML page) | Relative ("in N days") or undated, quoted as reported |
+| netflix-au-isitonnetflix | Netflix | isitonnetflix.com (HTML page, Australia rows only) | Exact; coverage is partial |
+| motn-hbo-au | HBO Max | Movie of the Night, Streaming Availability API | Exact (last day, Sydney date) |
+| motn-paramount-au | Paramount+ | Movie of the Night, Streaming Availability API | Exact (last day, Sydney date) |
 
-The job runs at 02:23 and 14:23 UTC. GitHub can delay schedules or disable public-repository schedules after 60 days without activity. No provider API key is used. Hosting limits and occasional source maintenance still apply. Existing reports are recovered from the last publication before updating; non-404 recovery errors stop publishing rather than wipe data. Source failures retain old rows and expose error status/observation times.
+No source exists for Binge. The Movie of the Night API returned no expiring titles for Disney+ and Stan when checked on 2026-11-28, so an empty list for them does not mean nothing is leaving.
 
-Only site/ is deployed. README.md is not overwritten. No personal data or sample departures are published. The fixture title appears only in test code, not in the feed.
+## Movie of the Night API
+
+- The key is the repository secret MOTN_API_KEY. It is passed only to the collection step of the publish workflow and is sent only to api.movieofthenight.com. Never commit it or paste it into a file.
+- The free plan allows 1,000 requests a month. Each source makes about one request a day, plus extra pages (at most 4) when a service has more than 25 expiring titles. The source note in the feed shows the quota used.
+- Attribution is required wherever the data is shown. The wording is: "Streaming availability information is provided by Streaming Availability API by Movie of the Night", with a link to https://www.movieofthenight.com/about/api . The CineVault app (v40 onward) shows it in Feed health, title details, calendar exports and About. Keep this if you change the app or add another consumer of the feed.
+- Terms can change. Recheck them if the service changes its plan or terms.
+
+## Schedule and publishing
+
+The publish workflow runs at 02:23 and 14:23 UTC, and on any push that changes the collector, tests, sources or workflow. Tests run first; if they fail, nothing is published. Sources with min_interval_hours are fetched at most about once a day.
+
+GitHub disables scheduled workflows in a public repository after 60 days without repository activity. If the feed stops updating, open the Actions tab and re-enable the workflow, or make a small commit. The app marks a feed older than 36 hours as stale.
+
+## Failure handling
+
+A failing source keeps its previous reports and shows an error status with its last good check time. A source that returns far fewer rows than before is refused as a suspected breakage. An unreadable previous feed stops publishing rather than wiping data. The collector does not bypass logins, paywalls or anti-bot blocks and checks robots.txt for scraped pages.
+
+## Adding or enabling a source
+
+1. Confirm explicit Australian scope and the access and reuse terms.
+2. For a scraped page, calibrate selectors against a captured current page. For an API, run a coverage check without publishing.
+3. Add the entry to sources.json disabled, with tests, and push.
+4. After review, set enabled, reviewed_reuse and verified_parser to true in a separate commit, then check the source status in the feed after the next run.
+
+## Other folders
+
+diagnostics/ holds past coverage records (counts, service ids and date ranges only; no titles and no keys). Only site/ is deployed. No personal data or sample departures are published.
