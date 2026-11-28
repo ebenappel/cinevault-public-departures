@@ -1,0 +1,35 @@
+name: Publish CineVault public departures
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/departures.yml', 'collect.py', 'requirements.txt', 'sources.json', 'tests/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2,14 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: cinevault-public-feed
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python collect.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v4

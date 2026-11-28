@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "id": "prime-au-candidate",
+      "name": "Prime Australia tracker (unverified candidate)",
+      "url": "https://leaving-soon.sree.io/",
+      "country": "AU",
+      "service": "Prime Video",
+      "enabled": false,
+      "reviewed_reuse": false,
+      "verified_parser": false,
+      "root_selector": "main",
+      "heading_pattern": "Leaves Prime Video in (?:\\d+ days?|some days?)",
+      "title_selector": "[data-title]"
+    }
+  ]
+}
