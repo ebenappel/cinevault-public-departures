@@ -1,0 +1,298 @@
+{
+  "checkedAt": "2026-11-28T12:31:10.625627+00:00",
+  "api": "https://api.movieofthenight.com/v4",
+  "country": "au",
+  "purpose": "Diagnostics only; no live source activation",
+  "keyPresent": true,
+  "requests": 14,
+  "rateLimitHeaders": {
+    "x-quota-granted": "1000",
+    "x-quota-reset": "2026-12-01T00:00:00Z",
+    "x-quota-used": "14"
+  },
+  "services": [
+    {
+      "serviceId": "netflix",
+      "name": "Netflix",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 25,
+        "hasMore": true,
+        "withExactDate": 25,
+        "withoutDate": 0,
+        "earliest": "2026-11-29",
+        "latest": "2026-11-30",
+        "showTypes": {
+          "series": 4,
+          "movie": 21
+        },
+        "hasLink": 25,
+        "hasTitleInShows": 25
+      }
+    },
+    {
+      "serviceId": "prime",
+      "name": "Prime Video",
+      "streamingOptionTypes": [
+        "addon",
+        "buy",
+        "free",
+        "rent",
+        "subscription"
+      ],
+      "addonCount": 28,
+      "expiring": {
+        "firstPageCount": 25,
+        "hasMore": true,
+        "withExactDate": 25,
+        "withoutDate": 0,
+        "earliest": "2026-11-28",
+        "latest": "2026-12-01",
+        "showTypes": {
+          "series": 1,
+          "movie": 24
+        },
+        "hasLink": 25,
+        "hasTitleInShows": 25
+      }
+    },
+    {
+      "serviceId": "hbo",
+      "name": "HBO Max",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 9,
+        "hasMore": false,
+        "withExactDate": 9,
+        "withoutDate": 0,
+        "earliest": "2026-11-30",
+        "latest": "2026-12-25",
+        "showTypes": {
+          "series": 4,
+          "movie": 5
+        },
+        "hasLink": 9,
+        "hasTitleInShows": 9
+      }
+    },
+    {
+      "serviceId": "disney",
+      "name": "Disney+",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "apple",
+      "name": "Apple TV",
+      "streamingOptionTypes": [
+        "addon",
+        "buy",
+        "rent",
+        "subscription"
+      ],
+      "addonCount": 14,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "stan",
+      "name": "Stan",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "amc",
+      "name": "AMC+",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "britbox",
+      "name": "BritBox",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 4,
+        "hasMore": false,
+        "withExactDate": 4,
+        "withoutDate": 0,
+        "earliest": "2026-11-30",
+        "latest": "2026-12-04",
+        "showTypes": {
+          "series": 4
+        },
+        "hasLink": 4,
+        "hasTitleInShows": 4
+      }
+    },
+    {
+      "serviceId": "crunchyroll",
+      "name": "Crunchyroll",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "curiosity",
+      "name": "Curiosity Stream",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    },
+    {
+      "serviceId": "mubi",
+      "name": "Mubi",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 8,
+        "hasMore": false,
+        "withExactDate": 8,
+        "withoutDate": 0,
+        "earliest": "2026-12-01",
+        "latest": "2026-12-26",
+        "showTypes": {
+          "movie": 8
+        },
+        "hasLink": 8,
+        "hasTitleInShows": 8
+      }
+    },
+    {
+      "serviceId": "paramount",
+      "name": "Paramount+",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 5,
+        "hasMore": false,
+        "withExactDate": 5,
+        "withoutDate": 0,
+        "earliest": "2026-11-29",
+        "latest": "2026-12-03",
+        "showTypes": {
+          "movie": 5
+        },
+        "hasLink": 5,
+        "hasTitleInShows": 5
+      }
+    },
+    {
+      "serviceId": "tubi",
+      "name": "Tubi",
+      "streamingOptionTypes": [
+        "free"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "skipped": "no subscription option"
+      }
+    },
+    {
+      "serviceId": "zee5",
+      "name": "Zee5",
+      "streamingOptionTypes": [
+        "subscription"
+      ],
+      "addonCount": 0,
+      "expiring": {
+        "firstPageCount": 0,
+        "hasMore": false,
+        "withExactDate": 0,
+        "withoutDate": 0,
+        "earliest": null,
+        "latest": null,
+        "showTypes": {},
+        "hasLink": 0,
+        "hasTitleInShows": 0
+      }
+    }
+  ],
+  "reuseReview": "Not established; attribution wording and terms must be reviewed by the owner.",
+  "countryName": "Australia",
+  "serviceCount": 14
+}
