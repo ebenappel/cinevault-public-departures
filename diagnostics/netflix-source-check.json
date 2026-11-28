@@ -1,0 +1,171 @@
+{
+  "checkedAt": "2026-11-28T11:45:39.440607+00:00",
+  "sourceUrl": "https://isitonnetflix.com/leaving-netflix/",
+  "purpose": "Diagnostics only; no live source activation",
+  "sourceFetched": true,
+  "robotsStatus": "allows this user agent",
+  "reuseReview": "Not established; robots access is not a reuse permission.",
+  "details": {
+    "tableCount": 0,
+    "rowCount": 0,
+    "listItemCount": 0,
+    "australiaRowCount": 7,
+    "australiaDateRange": null,
+    "australiaRowStructure": [
+      [
+        {
+          "tag": "span",
+          "class": [
+            "lcountry"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "a",
+          "class": [
+            "lrow"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "ltable"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "list-grid"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        }
+      ],
+      [
+        {
+          "tag": "span",
+          "class": [
+            "lcountry"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "a",
+          "class": [
+            "lrow"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "ltable"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "list-grid"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        }
+      ],
+      [
+        {
+          "tag": "span",
+          "class": [
+            "lcountry"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "a",
+          "class": [
+            "lrow"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "ltable"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        },
+        {
+          "tag": "div",
+          "class": [
+            "list-grid"
+          ],
+          "id": "",
+          "dataAttributes": [
+            "data-astro-cid-5olo5rxm"
+          ]
+        }
+      ]
+    ],
+    "embeddedJsonScripts": [
+      {
+        "type": "application/ld+json",
+        "id": "",
+        "bytes": 3300
+      },
+      {
+        "type": "application/ld+json",
+        "id": "",
+        "bytes": 312
+      }
+    ],
+    "mentionsJustWatchOrTmdb": true,
+    "mentionsUpdatedDaily": true,
+    "countryOrTermsLinks": [
+      {
+        "label": "Contact",
+        "url": "https://isitonnetflix.com/contact/"
+      },
+      {
+        "label": "Privacy",
+        "url": "https://isitonnetflix.com/privacy/"
+      },
+      {
+        "label": "Terms",
+        "url": "https://isitonnetflix.com/terms/"
+      }
+    ]
+  }
+}
